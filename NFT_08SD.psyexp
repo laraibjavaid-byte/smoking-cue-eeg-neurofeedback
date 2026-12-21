@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" ?>
+<PsychoPy2experiment encoding="utf-8" version="2026.1.3">
+  <Settings>
+    <Param val="ptb" valType="str" updates="None" name="Audio lib"/>
+    <Param val="" valType="str" updates="None" name="Completed URL"/>
+    <Param val="auto" valType="str" updates="None" name="Data file delimiter"/>
+    <Param val="u'data/%s_%s_%s' % (expInfo['participant'], expName, expInfo['date'])" valType="code" updates="None" name="Data filename"/>
+    <Param val="True" valType="bool" updates="None" name="Enable Escape"/>
+    <Param val="Thank you for your patience." valType="str" updates="None" name="End Message"/>
+    <Param val="{'participant':'f&quot;{randint(0, 999999):06.0f}&quot;', 'session':'001'}" valType="code" updates="None" name="Experiment info"/>
+    <Param val="True" valType="bool" updates="None" name="Force stereo"/>
+    <Param val="True" valType="bool" updates="None" name="Full-screen window"/>
+    <Param val="" valType="str" updates="None" name="HTML path"/>
+    <Param val="" valType="str" updates="None" name="Incomplete URL"/>
+    <Param val="testMonitor" valType="str" updates="None" name="Monitor"/>
+    <Param val="[]" valType="list" updates="None" name="Resources"/>
+    <Param val="False" valType="bool" updates="None" name="Save csv file"/>
+    <Param val="False" valType="bool" updates="None" name="Save excel file"/>
+    <Param val="False" valType="bool" updates="None" name="Save hdf5 file"/>
+    <Param val="True" valType="bool" updates="None" name="Save log file"/>
+    <Param val="True" valType="bool" updates="None" name="Save psydat file"/>
+    <Param val="True" valType="bool" updates="None" name="Save wide csv file"/>
+    <Param val="1" valType="num" updates="None" name="Screen"/>
+    <Param val="True" valType="bool" updates="None" name="Show info dlg"/>
+    <Param val="False" valType="bool" updates="None" name="Show mouse"/>
+    <Param val="height" valType="str" updates="None" name="Units"/>
+    <Param val="" valType="str" updates="None" name="Use version"/>
+    <Param val="(1024, 768)" valType="list" updates="None" name="Window size (pixels)"/>
+    <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+    <Param val="" valType="str" updates="None" name="backgroundImg"/>
+    <Param val="avg" valType="str" updates="None" name="blendMode"/>
+    <Param val="float" valType="str" updates="None" name="clockFormat"/>
+    <Param val="{'thisRow.t': 'priority.CRITICAL', 'expName': 'priority.LOW'}" valType="dict" updates="None" name="colPriority"/>
+    <Param val="$[-0.6,-0.6,-0.6]" valType="color" updates="None" name="color"/>
+    <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+    <Param val="warning" valType="code" updates="None" name="consoleLoggingLevel"/>
+    <Param val="phase2_3_NFT_08SD" valType="str" updates="None" name="expName"/>
+    <Param val="" valType="str" updates="None" name="expVersion"/>
+    <Param val="on Sync" valType="str" updates="None" name="exportHTML"/>
+    <Param val="None" valType="str" updates="None" name="eyetracker"/>
+    <Param val="" valType="code" updates="None" name="frameRate"/>
+    <Param val="Attempting to measure frame rate of screen, please wait..." valType="str" updates="None" name="frameRateMsg"/>
+    <Param val="PsychToolbox" valType="str" updates="None" name="keyboardBackend"/>
+    <Param val="info" valType="code" updates="None" name="logging level"/>
+    <Param val="True" valType="bool" updates="None" name="measureFrameRate"/>
+    <Param val="MIDDLE_BUTTON" valType="list" updates="None" name="mgBlink"/>
+    <Param val="CONTINUOUS" valType="str" updates="None" name="mgMove"/>
+    <Param val="0.5" valType="num" updates="None" name="mgSaccade"/>
+    <Param val="1" valType="code" updates="None" name="runMode"/>
+    <Param val="False" valType="bool" updates="None" name="rush"/>
+    <Param val="time" valType="str" updates="None" name="sortColumns"/>
+    <Param val="pyglet" valType="str" updates="None" name="winBackend"/>
+  </Settings>
+  <Routines>
+    <Routine name="introduction">
+      <RoutineSettingsComponent name="introduction" plugin="None">
+        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+        <Param val="" valType="str" updates="None" name="backgroundImg"/>
+        <Param val="$[-0.6,-0.6,-0.6]" valType="color" updates="None" name="color"/>
+        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+        <Param val="Instructions (30 s)" valType="str" updates="constant" name="desc"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
+        <Param val="introduction" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="constant" name="skipIf"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="30.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
+      </RoutineSettingsComponent>
+      <CodeComponent name="code_setup" plugin="None">
+        <Param val="# ======================= NFT CONFIGURATION =======================&amp;#10;import os, random&amp;#10;import numpy as np&amp;#10;import pylsl&amp;#10;from psychopy import sound, core&amp;#10;&amp;#10;MARKER_STREAM_NAME      = 'PsychoPy_Markers'   # PsychoPy -&gt; MATLAB / recorder (plain string markers)&amp;#10;FEEDBACK_STREAM_NAME    = 'NFT_Feedback'       # MATLAB -&gt; PsychoPy (1 channel, float)&amp;#10;REQUIRE_FEEDBACK_STREAM = True                 # False = run without MATLAB (no bell), for testing only&amp;#10;FEEDBACK_WAIT_S         = 30.0                 # how long to wait for MATLAB's stream at start&amp;#10;ZONE_SD                 = 0.8                  # green zone = mean distance &lt; 0.8 SD from the Run-1 neutral baseline&amp;#10;                                               # (1.5 SD until 9 Dec 2026: too easy, 95 % in zone for M1/M2)&amp;#10;GAUGE_DMAX              = 4.5                  # MUST equal DMAX in nft_feedback_receiver.m (score = 1 - d/DMAX)&amp;#10;FEEDBACK_THRESHOLD      = 1.0 - ZONE_SD / GAUGE_DMAX   # = 0.822: bottom of the green zone; bell when value &gt;= this&amp;#10;BELL_REFRACTORY_S       = 1.5                  # minimum gap between bells&amp;#10;BELL_RUNS               = [2, 3, 4, 5, 6]      # Run 1 = calibration, no bell&amp;#10;GAUGE_RUNS              = BELL_RUNS            # runs that show the feedback gauge (all images)&amp;#10;FREEZE_TIMEOUT_S        = 120.0                # feedback lost: freeze; stop the experiment if not back by then&amp;#10;N_RUNS                  = 6&amp;#10;N_TRIALS                = 50                   # images per run (5 s each = 250 s): 20 neutral + 30 smoking&amp;#10;N_NEUTRAL               = 20                   # n1-n20  (all shown in every run)&amp;#10;N_SMOKING               = 36                   # s1-s36  (30 per run, rotated - see build_run_order)&amp;#10;SMOKING_PER_RUN         = N_TRIALS - N_NEUTRAL # 30&amp;#10;FB_HIDE_AFTER_NAN_S     = 1.0                  # hide the gauge marker if MATLAB sends only 'no score' this long&amp;#10;REST_DURATION           = 90.0                 # keep equal to rest_time routine duration&amp;#10;REST_OPEN_AT            = 85.0                 # soft beep + &quot;open your eyes&quot; at this time&amp;#10;MAX_SAME_IN_ROW         = 3                    # pseudorandomization limit (same category in a row)&amp;#10;IMG_PATTERN             = 'image/%s.jpg'&amp;#10;BELL_FILE               = 'sounds/bell.wav'&amp;#10;BEEP_FILE               = 'sounds/soft_beep.wav'&amp;#10;" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="# ---------------- LSL: marker outlet ----------------&amp;#10;marker_info = pylsl.StreamInfo(MARKER_STREAM_NAME, 'Markers', 1, 0, pylsl.cf_string,&amp;#10;                               'psychopy_nft_%s' % expInfo['participant'])&amp;#10;marker_outlet = pylsl.StreamOutlet(marker_info)&amp;#10;&amp;#10;# Numeric copy of every marker for MATLAB: [code, run, trial, cond(1=neutral, 2=smoking), img number (s12 -&gt; 12)].&amp;#10;# (MATLAB's LSL toolbox corrupts memory when reading TEXT samples - it crashed on 30 Nov 2026.)&amp;#10;MARKER_CODES = {'EXP_START': 1, 'INTRO_END': 2, 'FIX_START': 3, 'FIX_END': 4, 'RUN_START': 5,&amp;#10;                'IMG_START': 6, 'IMG_END': 7, 'RUN_END': 8, 'REST_START': 9, 'REST_BEEP': 10,&amp;#10;                'REST_END': 11, 'BELL': 12, 'FEEDBACK_LOST': 13, 'EXP_END': 14, 'FEEDBACK_BACK': 15,&amp;#10;                'FREEZE_START': 16, 'FREEZE_END': 17, 'EXP_ABORTED': 18, 'RUN_IMAGES': 19}&amp;#10;code_info = pylsl.StreamInfo('PsychoPy_MarkerCodes', 'Markers', 5, 0, pylsl.cf_float32,&amp;#10;                             'psychopy_nft_codes_%s_%s' % (expInfo['participant'], expInfo['session']))&amp;#10;code_outlet = pylsl.StreamOutlet(code_info)&amp;#10;&amp;#10;def push_marker(msg):&amp;#10;    marker_outlet.push_sample([msg])&amp;#10;    _p = msg.split('|')&amp;#10;    _kv = dict(_t.split('=', 1) for _t in _p[1:] if '=' in _t)&amp;#10;    def _num(k):&amp;#10;        try:&amp;#10;            return float(_kv[k])&amp;#10;        except (KeyError, ValueError):&amp;#10;            return float('nan')&amp;#10;    try:&amp;#10;        _imgn = float(_kv['img'][1:])&amp;#10;    except (KeyError, ValueError):&amp;#10;        _imgn = float('nan')&amp;#10;    code_outlet.push_sample([float(MARKER_CODES.get(_p[0], 0)), _num('run'), _num('trial'),&amp;#10;                             {'neutral': 1.0, 'smoking': 2.0}.get(_kv.get('cond'), 0.0), _imgn])&amp;#10;&amp;#10;# ---------------- LSL: feedback inlet (from MATLAB) ----------------&amp;#10;fb_inlet = None&amp;#10;_resolve = getattr(pylsl, 'resolve_byprop', None) or getattr(pylsl, 'resolve_by_property')&amp;#10;_found = _resolve('name', FEEDBACK_STREAM_NAME, 1, FEEDBACK_WAIT_S)&amp;#10;if _found:&amp;#10;    # recover=False: if MATLAB's stream disappears, pulls raise LostError instead of hanging forever&amp;#10;    fb_inlet = pylsl.StreamInlet(_found[0], max_buflen=10, recover=False)&amp;#10;    fb_inlet.open_stream(timeout=5.0)   # fail now (not at the first image) if MATLAB is already gone&amp;#10;    print('[NFT] Connected to feedback stream &quot;%s&quot;' % FEEDBACK_STREAM_NAME)&amp;#10;elif REQUIRE_FEEDBACK_STREAM:&amp;#10;    raise RuntimeError('Feedback stream &quot;%s&quot; not found. Start the MATLAB feedback script first '&amp;#10;                       '(or set REQUIRE_FEEDBACK_STREAM = False to test without it).' % FEEDBACK_STREAM_NAME)&amp;#10;else:&amp;#10;    print('[NFT] WARNING: feedback stream not found - running WITHOUT bell feedback')&amp;#10;&amp;#10;import threading, time as _time&amp;#10;# lost = MATLAB's feedback stream is gone right now; lost_img = lost at any moment during the current image&amp;#10;fb_state = {'inlet': fb_inlet, 'lost': False, 'lost_at': None, 'lost_img': False,&amp;#10;            'new': None, 'searching': False}&amp;#10;&amp;#10;def _fb_reconnect():&amp;#10;    &quot;&quot;&quot;Background thread: wait for MATLAB's feedback stream to come back (the watchdog restarts MATLAB).&quot;&quot;&quot;&amp;#10;    while fb_state['lost'] and fb_state['new'] is None:&amp;#10;        try:&amp;#10;            _f = _resolve('name', FEEDBACK_STREAM_NAME, 1, 2.0)&amp;#10;            if _f:&amp;#10;                _inl = pylsl.StreamInlet(_f[0], max_buflen=10, recover=False)&amp;#10;                _inl.open_stream(timeout=5.0)&amp;#10;                fb_state['new'] = _inl&amp;#10;        except Exception:&amp;#10;            _time.sleep(1.0)&amp;#10;    fb_state['searching'] = False&amp;#10;&amp;#10;def poll_feedback():&amp;#10;    &quot;&quot;&quot;Return all feedback values received since the last call (empty list if none).&quot;&quot;&quot;&amp;#10;    if fb_state['new'] is not None:                      # MATLAB is back&amp;#10;        fb_state['inlet'], fb_state['new'] = fb_state['new'], None&amp;#10;        fb_state['lost'] = False&amp;#10;        fb_state['lost_at'] = None&amp;#10;        push_marker('FEEDBACK_BACK')&amp;#10;        print('[NFT] feedback stream is back - gauge and bell active again.')&amp;#10;        logging.warning('NFT feedback stream reconnected')&amp;#10;    if fb_state['inlet'] is None or fb_state['lost']:&amp;#10;        return []&amp;#10;    try:&amp;#10;        samples, _ts = fb_state['inlet'].pull_chunk(timeout=0.0, max_samples=256)&amp;#10;    except Exception as e:   # pylsl LostError: MATLAB stopped or crashed&amp;#10;        fb_state['lost'] = True&amp;#10;        fb_state['lost_img'] = True&amp;#10;        fb_state['lost_at'] = core.getTime()&amp;#10;        push_marker('FEEDBACK_LOST')&amp;#10;        gauge_state['target'] = None          # hide the marker instead of freezing it&amp;#10;        gauge_marker.opacity = 0.0&amp;#10;        print('[NFT] WARNING: feedback stream lost (%s) - waiting for MATLAB to restart.' % e)&amp;#10;        logging.warning('NFT feedback stream lost: %s' % e)&amp;#10;        if not fb_state['searching']:&amp;#10;            fb_state['searching'] = True&amp;#10;            threading.Thread(target=_fb_reconnect, daemon=True).start()&amp;#10;        return []&amp;#10;    return [float(s[0]) for s in samples] if samples else []&amp;#10;&amp;#10;# small notice at the bottom of the screen while feedback is missing (DRAFT wording - adjust as needed)&amp;#10;FB_ALERT_AFTER_S = 3.0&amp;#10;fb_alert = visual.TextStim(win, text='Feedback paused - please keep looking at the pictures.',&amp;#10;                           pos=(0, -0.45), height=0.025, color=[0.3, 0.3, 0.3], name='fb_alert')&amp;#10;&amp;#10;# ---------------- Stimulus lists ----------------&amp;#10;# 20 neutral (n1-n20) + 36 smoking (s1-s36). Every run is still 50 images x 5 s (run time unchanged):&amp;#10;#   all 20 neutral + 30 of the 36 smoking images.&amp;#10;#   Run 1 (baseline): fixed order n1-n10, s1-s20, n11-n20, s21-s30 - identical to the sessions before Dec 2026.&amp;#10;#   Runs 2-6: s31-s36 + 24 of s1-s30. s1-s30 are split at random (new split per participant, seed saved) into&amp;#10;#   5 groups of 6; each of runs 2-6 leaves out a different group. Over the session every smoking image is&amp;#10;#   shown exactly 5 times and every neutral image 6 times.&amp;#10;NEUTRAL_IMAGES = ['n%d' % i for i in range(1, N_NEUTRAL + 1)]&amp;#10;SMOKING_IMAGES = ['s%d' % i for i in range(1, N_SMOKING + 1)]&amp;#10;ALL_IMAGES = [('neutral', i) for i in NEUTRAL_IMAGES] + [('smoking', i) for i in SMOKING_IMAGES]&amp;#10;_missing = [IMG_PATTERN % i for _c, i in ALL_IMAGES if not os.path.isfile(IMG_PATTERN % i)]&amp;#10;if _missing:&amp;#10;    raise FileNotFoundError('Missing image files: %s' % ', '.join(_missing))&amp;#10;&amp;#10;ROTATION_SEED = random.randrange(1, 10**9)          # saved in the data file and in the RUN_IMAGES markers&amp;#10;_rot = random.Random(ROTATION_SEED)&amp;#10;_run1_smoke = SMOKING_IMAGES[:SMOKING_PER_RUN]       # s1-s30&amp;#10;_pool = list(_run1_smoke)&amp;#10;_rot.shuffle(_pool)&amp;#10;_n_drop = N_SMOKING - SMOKING_PER_RUN                # 6&amp;#10;SMOKE_OMITTED = {1: SMOKING_IMAGES[SMOKING_PER_RUN:]}   # Run 1 leaves out s31-s36&amp;#10;for _r in range(2, N_RUNS + 1):&amp;#10;    SMOKE_OMITTED[_r] = sorted(_pool[(_r - 2) * _n_drop:(_r - 1) * _n_drop], key=lambda s: int(s[1:]))&amp;#10;_times_shown = {s: sum(s not in SMOKE_OMITTED[r] for r in range(1, N_RUNS + 1)) for s in SMOKING_IMAGES}&amp;#10;if set(_times_shown.values()) != {N_RUNS - 1}:&amp;#10;    raise RuntimeError('Smoking-image rotation is unbalanced: %s' % _times_shown)&amp;#10;&amp;#10;def _max_same_run(seq):&amp;#10;    best = cur = 1&amp;#10;    for a, b in zip(seq, seq[1:]):&amp;#10;        cur = cur + 1 if a[0] == b[0] else 1&amp;#10;        best = max(best, cur)&amp;#10;    return best&amp;#10;&amp;#10;def build_run_order(run_idx):&amp;#10;    &quot;&quot;&quot;Run 1 (idx 0): fixed n1-n10, s1-s20, n11-n20, s21-s30. Runs 2-6: all neutral + 30 rotated smoking, pseudorandom.&quot;&quot;&quot;&amp;#10;    if run_idx == 0:&amp;#10;        order = ([('neutral', 'n%d' % i) for i in range(1, 11)] +&amp;#10;                 [('smoking', 's%d' % i) for i in range(1, 21)] +&amp;#10;                 [('neutral', 'n%d' % i) for i in range(11, 21)] +&amp;#10;                 [('smoking', 's%d' % i) for i in range(21, 31)])&amp;#10;    else:&amp;#10;        items = [(c, i) for c, i in ALL_IMAGES if i not in SMOKE_OMITTED[run_idx + 1]]&amp;#10;        for _attempt in range(100000):&amp;#10;            random.shuffle(items)&amp;#10;            if _max_same_run(items) &lt;= MAX_SAME_IN_ROW:&amp;#10;                break&amp;#10;        else:&amp;#10;            raise RuntimeError('Could not build a pseudorandom order')&amp;#10;        order = items&amp;#10;    _nn = sum(1 for c, _i in order if c == 'neutral')&amp;#10;    if len(order) != N_TRIALS or _nn != N_NEUTRAL or len(set(i for _c, i in order)) != N_TRIALS:&amp;#10;        raise RuntimeError('Run %d order is wrong: %d images, %d neutral' % (run_idx + 1, len(order), _nn))&amp;#10;    return order&amp;#10;&amp;#10;# ---------------- Sounds ----------------&amp;#10;bell_snd = sound.Sound(BELL_FILE)&amp;#10;beep_snd = sound.Sound(BEEP_FILE)&amp;#10;&amp;#10;# ---------------- State ----------------&amp;#10;last_bell_time = -1e9&amp;#10;run_idx = 0&amp;#10;run_num = 1&amp;#10;run_order = []&amp;#10;bell_enabled_run = False&amp;#10;trial_idx = 0&amp;#10;cond = 'neutral'&amp;#10;img_id = 'n1'&amp;#10;img_file = IMG_PATTERN % 'n1'&amp;#10;bell_count = 0&amp;#10;fb_max = None&amp;#10;rest_msg = ''&amp;#10;rest_beep_played = False&amp;#10;&amp;#10;# ---------------- Feedback gauge (thermometer beside the image) ----------------&amp;#10;# MATLAB sends a score 0..1 (1 = band power matches this participant's neutral-image baseline).&amp;#10;# The marker shows the score; the green zone is [FEEDBACK_THRESHOLD, 1]. NaN from MATLAB = no score yet.&amp;#10;GAUGE_POS    = (0.50, 0.0)       # right of the image (image is 0.7 x 0.7 at the centre, 'height' units)&amp;#10;GAUGE_W      = 0.05&amp;#10;GAUGE_H      = 0.60&amp;#10;GAUGE_SMOOTH = 0.15              # fraction of the gap the marker closes per frame (lower = smoother/slower)&amp;#10;_gx, _gy = GAUGE_POS&amp;#10;_gbot = _gy - GAUGE_H / 2.0&amp;#10;gauge_target = visual.Rect(win, width=GAUGE_W, height=GAUGE_H * (1 - FEEDBACK_THRESHOLD),&amp;#10;                           pos=(_gx, _gbot + GAUGE_H * (1 + FEEDBACK_THRESHOLD) / 2.0),&amp;#10;                           fillColor=[-0.5, 0.4, -0.5], lineColor=None, name='gauge_target')&amp;#10;gauge_frame = visual.Rect(win, width=GAUGE_W, height=GAUGE_H, pos=GAUGE_POS,&amp;#10;                          fillColor=None, lineColor='white', lineWidth=2, name='gauge_frame')&amp;#10;gauge_marker = visual.Rect(win, width=GAUGE_W * 1.8, height=0.012, pos=(_gx, _gbot),&amp;#10;                           fillColor='white', lineColor=None, opacity=0.0, name='gauge_marker')&amp;#10;gauge_parts = [gauge_target, gauge_frame, gauge_marker]&amp;#10;gauge_state = {'target': None, 'shown': None}&amp;#10;&amp;#10;def gauge_show(on):&amp;#10;    &quot;&quot;&quot;Show/hide the gauge; the marker stays hidden until the first score of this image arrives.&quot;&quot;&quot;&amp;#10;    for _g in gauge_parts:&amp;#10;        _g.setAutoDraw(on)&amp;#10;    gauge_state['target'] = None&amp;#10;    gauge_state['shown'] = None&amp;#10;    gauge_marker.opacity = 0.0&amp;#10;&amp;#10;def gauge_update(value):&amp;#10;    gauge_state['target'] = min(1.0, max(0.0, float(value)))&amp;#10;&amp;#10;def gauge_step():&amp;#10;    &quot;&quot;&quot;Call every frame: move the marker smoothly towards the latest score.&quot;&quot;&quot;&amp;#10;    tgt = gauge_state['target']&amp;#10;    if tgt is None:&amp;#10;        return&amp;#10;    cur = gauge_state['shown']&amp;#10;    cur = tgt if cur is None else cur + GAUGE_SMOOTH * (tgt - cur)&amp;#10;    gauge_state['shown'] = cur&amp;#10;    gauge_marker.pos = (_gx, _gbot + GAUGE_H * cur)&amp;#10;    gauge_marker.fillColor = [-0.6, 1.0, -0.6] if cur &gt;= FEEDBACK_THRESHOLD else 'white'&amp;#10;    gauge_marker.opacity = 1.0&amp;#10;&amp;#10;# ---------------- Freeze when MATLAB's feedback is lost ----------------&amp;#10;# The run must not continue without feedback: the screen freezes on a neutral pause message until MATLAB is&amp;#10;# back (the 3b watchdog restarts it), then the run continues with the NEXT image. If it is not back within&amp;#10;# FREEZE_TIMEOUT_S, or the experimenter presses Esc, the experiment stops (data are saved).&amp;#10;freeze_text = visual.TextStim(win, text='Short pause - please wait.\n\nThe task will continue in a moment.',&amp;#10;                              height=0.045, color='white', wrapWidth=1.2, name='freeze_text')   # DRAFT wording&amp;#10;freeze_info = visual.TextStim(win, text='', pos=(0, -0.44), height=0.02, color=[-0.2, -0.2, -0.2],&amp;#10;                              wrapWidth=1.6, name='freeze_info')&amp;#10;&amp;#10;def feedback_freeze(hide=()):&amp;#10;    &quot;&quot;&quot;Block until MATLAB's feedback is back. Returns ('back' or 'stop', seconds frozen).&quot;&quot;&quot;&amp;#10;    push_marker('FREEZE_START|run=%d|trial=%d' % (run_num, trial_idx + 1))&amp;#10;    print('[NFT] FEEDBACK LOST - run frozen, waiting for MATLAB (max %d s, Esc = stop).' % FREEZE_TIMEOUT_S)&amp;#10;    for _s in hide:&amp;#10;        _s.setAutoDraw(False)&amp;#10;    _kb = deviceManager.getDevice('defaultKeyboard')&amp;#10;    if _kb is not None:&amp;#10;        _kb.clearEvents()&amp;#10;    _t0 = core.getTime()&amp;#10;    result = 'stop'&amp;#10;    _got = 0&amp;#10;    while True:&amp;#10;        _el = core.getTime() - _t0&amp;#10;        _vals = poll_feedback()               # swaps in MATLAB's new stream as soon as it is found&amp;#10;        if not fb_state['lost']:&amp;#10;            _got += len(_vals)                # resume only once MATLAB streams steadily (&gt;= ~1 s of samples),&amp;#10;            if _got &gt;= 10:                    # so the first image after the pause gets its feedback&amp;#10;                result = 'back'&amp;#10;                break&amp;#10;        if _el &gt; FREEZE_TIMEOUT_S:&amp;#10;            break&amp;#10;        if _kb is not None and _kb.getKeys(keyList=['escape']):&amp;#10;            break&amp;#10;        freeze_info.text = ('Feedback from MATLAB lost - waiting for it to restart (%d s of max %d s). '&amp;#10;                            'Esc = stop the experiment.' % (_el, FREEZE_TIMEOUT_S))&amp;#10;        freeze_text.draw()&amp;#10;        freeze_info.draw()&amp;#10;        win.flip()&amp;#10;    _dur = core.getTime() - _t0&amp;#10;    push_marker('FREEZE_END|run=%d|trial=%d|result=%s|dur=%.1f' % (run_num, trial_idx + 1, result, _dur))&amp;#10;    print('[NFT] freeze ended after %.1f s: %s' % (_dur, 'feedback is back, run continues' if result == 'back'&amp;#10;                                                    else 'experiment STOPPED (no feedback)'))&amp;#10;    if result == 'stop':&amp;#10;        push_marker('EXP_ABORTED|reason=feedback_lost|run=%d|trial=%d' % (run_num, trial_idx + 1))&amp;#10;        push_marker('EXP_END')                 # lets the recorder and MATLAB stop by themselves&amp;#10;        thisExp.status = FINISHED&amp;#10;    return result, _dur&amp;#10;" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="win.callOnFlip(push_marker, 'EXP_START|participant=%s|session=%s|zone_sd=%.2f' % (expInfo['participant'], expInfo['session'], ZONE_SD))&amp;#10;" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Py" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="# repeat the session info here: EXP_START is sent before LabRecorder can connect&amp;#10;push_marker('INTRO_END|participant=%s|session=%s|zone_sd=%.2f' % (expInfo['participant'], expInfo['session'], ZONE_SD))&amp;#10;thisExp.addData('zone_sd', ZONE_SD)&amp;#10;thisExp.addData('feedback_threshold', round(FEEDBACK_THRESHOLD, 4))&amp;#10;" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="code_setup" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <TextComponent name="text" plugin="None">
+        <Param val="white" valType="color" updates="constant" name="color"/>
+        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
+        <Param val="1" valType="num" updates="constant" name="contrast"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="False" valType="code" updates="constant" name="draggable"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="None" valType="str" updates="constant" name="flip"/>
+        <Param val="Arial" valType="str" updates="constant" name="font"/>
+        <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
+        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="text" valType="code" updates="None" name="name"/>
+        <Param val="" valType="num" updates="constant" name="opacity"/>
+        <Param val="0" valType="num" updates="constant" name="ori"/>
+        <Param val="(0, 0)" valType="list" updates="constant" name="pos"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="0.0" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="30.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="Welcome to the neurofeedback session. &amp;#10;&amp;#10;Please sit comfortably and keep your attention focused on the point displayed on the screen and respond to each image as naturally and accurately as possible.&amp;#10; &amp;#10;Try to remain relaxed, attentive and still throughout the session. " valType="str" updates="constant" name="text"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="" valType="code" updates="None" name="validator"/>
+        <Param val="" valType="num" updates="constant" name="wrapWidth"/>
+      </TextComponent>
+    </Routine>
+    <Routine name="fixation">
+      <RoutineSettingsComponent name="fixation" plugin="None">
+        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+        <Param val="" valType="str" updates="None" name="backgroundImg"/>
+        <Param val="$[-0.6,-0.6,-0.6]" valType="color" updates="None" name="color"/>
+        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+        <Param val="+" valType="str" updates="constant" name="desc"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
+        <Param val="fixation" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="constant" name="skipIf"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="2.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
+      </RoutineSettingsComponent>
+      <CodeComponent name="code_fix" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="run_idx = runs.thisN&amp;#10;run_num = run_idx + 1&amp;#10;run_order = build_run_order(run_idx)&amp;#10;bell_enabled_run = (run_num in BELL_RUNS)&amp;#10;thisExp.addData('run', run_num)&amp;#10;thisExp.addData('run_order', ' '.join(i for _c, i in run_order))&amp;#10;thisExp.addData('smoke_omitted', ' '.join(SMOKE_OMITTED[run_num]))&amp;#10;thisExp.addData('rotation_seed', ROTATION_SEED)&amp;#10;win.callOnFlip(push_marker, 'FIX_START|run=%d' % run_num)&amp;#10;win.callOnFlip(push_marker, 'RUN_IMAGES|run=%d|seed=%d|omitted=%s' % (run_num, ROTATION_SEED, ','.join(SMOKE_OMITTED[run_num])))&amp;#10;" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Py" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="push_marker('FIX_END|run=%d' % run_num)&amp;#10;" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="code_fix" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <TextComponent name="Fixationtext" plugin="None">
+        <Param val="white" valType="color" updates="constant" name="color"/>
+        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
+        <Param val="1" valType="num" updates="constant" name="contrast"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="False" valType="code" updates="constant" name="draggable"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="None" valType="str" updates="constant" name="flip"/>
+        <Param val="Arial" valType="str" updates="constant" name="font"/>
+        <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
+        <Param val="0.08" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="Fixationtext" valType="code" updates="None" name="name"/>
+        <Param val="" valType="num" updates="constant" name="opacity"/>
+        <Param val="0" valType="num" updates="constant" name="ori"/>
+        <Param val="(0, 0)" valType="list" updates="constant" name="pos"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="0.0" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="2.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="+" valType="str" updates="constant" name="text"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="" valType="code" updates="None" name="validator"/>
+        <Param val="" valType="num" updates="constant" name="wrapWidth"/>
+      </TextComponent>
+    </Routine>
+    <Routine name="imageTrial">
+      <RoutineSettingsComponent name="imageTrial" plugin="None">
+        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+        <Param val="" valType="str" updates="None" name="backgroundImg"/>
+        <Param val="$[-0.6,-0.6,-0.6]" valType="color" updates="None" name="color"/>
+        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+        <Param val="" valType="str" updates="constant" name="desc"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
+        <Param val="imageTrial" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="constant" name="skipIf"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="5.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
+      </RoutineSettingsComponent>
+      <CodeComponent name="code_img" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="trial_idx = trials.thisN&amp;#10;cond, img_id = run_order[trial_idx]&amp;#10;img_file = IMG_PATTERN % img_id&amp;#10;image.setImage(img_file)&amp;#10;bell_count = 0&amp;#10;fb_max = None&amp;#10;fb_n = 0&amp;#10;fb_sum = 0.0&amp;#10;fb_zone = 0&amp;#10;fb_last_t = core.getTime()&amp;#10;poll_feedback()   # discard stale feedback samples&amp;#10;fb_state['lost_img'] = fb_state['lost']&amp;#10;img_cut = False&amp;#10;fb_freeze_s = 0.0&amp;#10;if fb_state['lost']:                        # feedback was lost before this image: freeze first&amp;#10;    _res, fb_freeze_s = feedback_freeze()&amp;#10;    routineTimer.reset()                    # start this image's 5 s afresh after the pause&amp;#10;gauge_show(run_num in GAUGE_RUNS)   # gauge beside every image in runs 2-6&amp;#10;thisExp.addData('cond', cond)&amp;#10;thisExp.addData('img', img_id)&amp;#10;thisExp.addData('trial_in_run', trial_idx + 1)&amp;#10;if thisExp.status != FINISHED:              # (not when the experiment was just stopped)&amp;#10;    if trial_idx == 0:&amp;#10;        win.callOnFlip(push_marker, 'RUN_START|run=%d' % run_num)&amp;#10;    win.callOnFlip(push_marker, 'IMG_START|run=%d|trial=%d|cond=%s|img=%s' % (run_num, trial_idx + 1, cond, img_id))&amp;#10;" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Py" valType="str" updates="None" name="Code Type"/>
+        <Param val="_fb_raw = poll_feedback()&amp;#10;fb_vals = [v for v in _fb_raw if v == v]   # drop NaN (= MATLAB has no score yet / too little good contact)&amp;#10;if fb_state['lost']:                        # MATLAB's feedback just stopped: freeze the run&amp;#10;    _res, _dur = feedback_freeze(hide=[image] + gauge_parts)&amp;#10;    fb_freeze_s += _dur&amp;#10;    img_cut = True                          # this image was interrupted - it ends now&amp;#10;    continueRoutine = False&amp;#10;if fb_vals:&amp;#10;    fb_peak = max(fb_vals)&amp;#10;    gauge_update(fb_vals[-1])&amp;#10;    fb_max = fb_peak if fb_max is None else max(fb_max, fb_peak)&amp;#10;    fb_n += len(fb_vals)&amp;#10;    fb_sum += sum(fb_vals)&amp;#10;    fb_zone += sum(1 for v in fb_vals if v &gt;= FEEDBACK_THRESHOLD)&amp;#10;    now_s = core.getTime()&amp;#10;    fb_last_t = now_s&amp;#10;    if (bell_enabled_run and cond == 'smoking' and fb_peak &gt;= FEEDBACK_THRESHOLD&amp;#10;            and (now_s - last_bell_time) &gt;= BELL_REFRACTORY_S):&amp;#10;        bell_snd.stop()&amp;#10;        bell_snd.play()&amp;#10;        last_bell_time = now_s&amp;#10;        bell_count += 1&amp;#10;        push_marker('BELL|run=%d|trial=%d|img=%s|fb=%.3f' % (run_num, trial_idx + 1, img_id, fb_peak))&amp;#10;if (not fb_vals) and _fb_raw and gauge_state['target'] is not None \&amp;#10;        and core.getTime() - fb_last_t &gt; FB_HIDE_AFTER_NAN_S:   # MATLAB stopped scoring: don't show a stale value&amp;#10;    gauge_state['target'] = None&amp;#10;    gauge_state['shown'] = None&amp;#10;    gauge_marker.opacity = 0.0&amp;#10;gauge_step()&amp;#10;" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="gauge_show(False)&amp;#10;thisExp.addData('bell_count', bell_count)&amp;#10;thisExp.addData('img_cut', img_cut)           # True = image interrupted by a feedback freeze&amp;#10;thisExp.addData('fb_freeze_s', round(fb_freeze_s, 1))&amp;#10;thisExp.addData('fb_lost', fb_state['lost_img'] or fb_state['lost'])&amp;#10;thisExp.addData('fb_max', '' if fb_max is None else fb_max)&amp;#10;thisExp.addData('fb_n', fb_n)                                     # gauge scores received for this image&amp;#10;thisExp.addData('fb_mean', round(fb_sum / fb_n, 3) if fb_n else '')&amp;#10;thisExp.addData('fb_zone_frac', round(fb_zone / float(fb_n), 3) if fb_n else '')   # share of scores in the green zone&amp;#10;push_marker('IMG_END|run=%d|trial=%d|cond=%s|img=%s' % (run_num, trial_idx + 1, cond, img_id))&amp;#10;if trial_idx == N_TRIALS - 1:&amp;#10;    push_marker('RUN_END|run=%d' % run_num)&amp;#10;" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="code_img" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <ImageComponent name="image" plugin="None">
+        <Param val="center" valType="str" updates="constant" name="anchor"/>
+        <Param val="$(1.0000, 1.0000, 1.0000)" valType="color" updates="set every repeat" name="color"/>
+        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
+        <Param val="1" valType="num" updates="constant" name="contrast"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="False" valType="code" updates="constant" name="draggable"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="bool" updates="constant" name="flipHoriz"/>
+        <Param val="False" valType="bool" updates="constant" name="flipVert"/>
+        <Param val="$img_file" valType="file" updates="set every repeat" name="image"/>
+        <Param val="linear" valType="str" updates="constant" name="interpolate"/>
+        <Param val="" valType="str" updates="constant" name="mask"/>
+        <Param val="image" valType="code" updates="None" name="name"/>
+        <Param val="" valType="num" updates="constant" name="opacity"/>
+        <Param val="0" valType="num" updates="constant" name="ori"/>
+        <Param val="(0, 0)" valType="list" updates="constant" name="pos"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="(0.7, 0.7)" valType="list" updates="constant" name="size"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="0.0" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="5.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="128" valType="num" updates="constant" name="texture resolution"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="" valType="code" updates="None" name="validator"/>
+      </ImageComponent>
+    </Routine>
+    <Routine name="rest_time">
+      <RoutineSettingsComponent name="rest_time" plugin="None">
+        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+        <Param val="" valType="str" updates="None" name="backgroundImg"/>
+        <Param val="$[-0.6,-0.6,-0.6]" valType="color" updates="None" name="color"/>
+        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+        <Param val="Rest between runs (90 s, countdown + soft beep)" valType="str" updates="constant" name="desc"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
+        <Param val="rest_time" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="runs.thisN &gt;= N_RUNS - 1" valType="code" updates="constant" name="skipIf"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="90.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
+      </RoutineSettingsComponent>
+      <CodeComponent name="code_rest" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="rest_beep_played = False&amp;#10;rest_msg = ''&amp;#10;if run_num &lt; N_RUNS:&amp;#10;    win.callOnFlip(push_marker, 'REST_START|run=%d' % run_num)&amp;#10;" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Py" valType="str" updates="None" name="Code Type"/>
+        <Param val="rest_left = int(np.ceil(max(0.0, REST_DURATION - t)))&amp;#10;if t &lt; REST_OPEN_AT:&amp;#10;    rest_msg = ('Please close your eyes and relax.\n\n'&amp;#10;                'A soft beep will tell you when to open your eyes.\n\n'&amp;#10;                'Time remaining: %d:%02d' % (rest_left // 60, rest_left % 60))&amp;#10;else:&amp;#10;    rest_msg = ('Please open your eyes now.\n\n'&amp;#10;                'The next run starts in %d s' % rest_left)&amp;#10;if run_num == 1:   # DRAFT wording - adjust to your approved instructions&amp;#10;    rest_msg += ('\n\nFrom the next part on, a bar will appear beside each picture.\n'&amp;#10;                 'Try to bring the marker into the green zone and keep it there.')&amp;#10;if (not rest_beep_played) and t &gt;= REST_OPEN_AT:&amp;#10;    beep_snd.play()&amp;#10;    rest_beep_played = True&amp;#10;    push_marker('REST_BEEP|run=%d' % run_num)&amp;#10;" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="if run_num &lt; N_RUNS:&amp;#10;    push_marker('REST_END|run=%d' % run_num)&amp;#10;" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="code_rest" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <TextComponent name="rest_text" plugin="None">
+        <Param val="$[0.4,0.4,0.4]" valType="color" updates="constant" name="color"/>
+        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
+        <Param val="1" valType="num" updates="constant" name="contrast"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="False" valType="code" updates="constant" name="draggable"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="None" valType="str" updates="constant" name="flip"/>
+        <Param val="Arial" valType="str" updates="constant" name="font"/>
+        <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
+        <Param val="0.045" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="rest_text" valType="code" updates="None" name="name"/>
+        <Param val="" valType="num" updates="constant" name="opacity"/>
+        <Param val="0" valType="num" updates="constant" name="ori"/>
+        <Param val="(0, 0)" valType="list" updates="constant" name="pos"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="0.0" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="90.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="$rest_msg" valType="str" updates="set every frame" name="text"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="" valType="code" updates="None" name="validator"/>
+        <Param val="1.2" valType="num" updates="constant" name="wrapWidth"/>
+      </TextComponent>
+    </Routine>
+    <Routine name="end">
+      <RoutineSettingsComponent name="end" plugin="None">
+        <Param val="none" valType="str" updates="None" name="backgroundFit"/>
+        <Param val="" valType="str" updates="None" name="backgroundImg"/>
+        <Param val="$[-0.6,-0.6,-0.6]" valType="color" updates="None" name="color"/>
+        <Param val="rgb" valType="str" updates="None" name="colorSpace"/>
+        <Param val="Thank you for participating" valType="str" updates="constant" name="desc"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="False" valType="code" updates="None" name="forceNonSlip"/>
+        <Param val="end" valType="code" updates="None" name="name"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="constant" name="skipIf"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="10.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="False" valType="bool" updates="None" name="useWindowParams"/>
+      </RoutineSettingsComponent>
+      <CodeComponent name="code_end" plugin="None">
+        <Param val="" valType="extendedCode" updates="constant" name="Before Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Before JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Begin JS Routine"/>
+        <Param val="win.callOnFlip(push_marker, 'EXP_END')&amp;#10;" valType="extendedCode" updates="constant" name="Begin Routine"/>
+        <Param val="Py" valType="str" updates="None" name="Code Type"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="Each JS Frame"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Experiment"/>
+        <Param val="" valType="extendedCode" updates="constant" name="End JS Routine"/>
+        <Param val="core.wait(0.5)   # let the final marker reach the recorder&amp;#10;" valType="extendedCode" updates="constant" name="End Routine"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="code_end" valType="code" updates="None" name="name"/>
+      </CodeComponent>
+      <TextComponent name="end_text" plugin="None">
+        <Param val="white" valType="color" updates="constant" name="color"/>
+        <Param val="rgb" valType="str" updates="constant" name="colorSpace"/>
+        <Param val="1" valType="num" updates="constant" name="contrast"/>
+        <Param val="False" valType="bool" updates="None" name="disabled"/>
+        <Param val="False" valType="code" updates="constant" name="draggable"/>
+        <Param val="" valType="code" updates="None" name="durationEstim"/>
+        <Param val="None" valType="str" updates="constant" name="flip"/>
+        <Param val="Arial" valType="str" updates="constant" name="font"/>
+        <Param val="LTR" valType="str" updates="None" name="languageStyle"/>
+        <Param val="0.05" valType="num" updates="constant" name="letterHeight"/>
+        <Param val="end_text" valType="code" updates="None" name="name"/>
+        <Param val="" valType="num" updates="constant" name="opacity"/>
+        <Param val="0" valType="num" updates="constant" name="ori"/>
+        <Param val="(0, 0)" valType="list" updates="constant" name="pos"/>
+        <Param val="True" valType="bool" updates="None" name="saveStartStop"/>
+        <Param val="" valType="code" updates="None" name="startEstim"/>
+        <Param val="time (s)" valType="str" updates="None" name="startType"/>
+        <Param val="0.0" valType="code" updates="None" name="startVal"/>
+        <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
+        <Param val="10.0" valType="code" updates="constant" name="stopVal"/>
+        <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
+        <Param val="Thank you for participating." valType="str" updates="constant" name="text"/>
+        <Param val="from exp settings" valType="str" updates="None" name="units"/>
+        <Param val="" valType="code" updates="None" name="validator"/>
+        <Param val="" valType="num" updates="constant" name="wrapWidth"/>
+      </TextComponent>
+    </Routine>
+  </Routines>
+  <Flow>
+    <Routine name="introduction"/>
+    <LoopInitiator loopType="TrialHandler" name="runs">
+      <Param name="Selected rows" updates="None" val="" valType="str"/>
+      <Param name="conditions" updates="None" val="None" valType="str"/>
+      <Param name="conditionsFile" updates="None" val="" valType="file"/>
+      <Param name="endPoints" updates="None" val="[0, 1]" valType="code"/>
+      <Param name="isTrials" updates="None" val="False" valType="bool"/>
+      <Param name="loopType" updates="None" val="sequential" valType="str"/>
+      <Param name="nReps" updates="None" val="6" valType="code"/>
+      <Param name="name" updates="None" val="runs" valType="code"/>
+      <Param name="random seed" updates="None" val="" valType="code"/>
+    </LoopInitiator>
+    <Routine name="fixation"/>
+    <LoopInitiator loopType="TrialHandler" name="trials">
+      <Param name="Selected rows" updates="None" val="" valType="str"/>
+      <Param name="conditions" updates="None" val="None" valType="str"/>
+      <Param name="conditionsFile" updates="None" val="" valType="file"/>
+      <Param name="endPoints" updates="None" val="[0, 1]" valType="code"/>
+      <Param name="isTrials" updates="None" val="True" valType="bool"/>
+      <Param name="loopType" updates="None" val="sequential" valType="str"/>
+      <Param name="nReps" updates="None" val="50" valType="code"/>
+      <Param name="name" updates="None" val="trials" valType="code"/>
+      <Param name="random seed" updates="None" val="" valType="code"/>
+    </LoopInitiator>
+    <Routine name="imageTrial"/>
+    <LoopTerminator name="trials"/>
+    <Routine name="rest_time"/>
+    <LoopTerminator name="runs"/>
+    <Routine name="end"/>
+  </Flow>
+</PsychoPy2experiment>
